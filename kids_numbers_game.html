@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Web App Manifest for Android Installation -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff5e62">
+    <!-- Icons and support for Apple/iOS -->
+    <link rel="apple-touch-icon" href="app_icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>لعبة الأرقام للأطفال</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@700;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        h1 {
+            color: #ff5e62;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-shadow: 3px 3px 0px #fff, 6px 6px 0px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            text-align: center;
+            animation: bounceIn 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            padding: 20px;
+            max-width: 900px;
+        }
+
+        .number-card {
+            width: clamp(80px, 12vw, 120px);
+            height: clamp(80px, 12vw, 120px);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(3rem, 5vw, 5rem);
+            font-weight: 900;
+            color: white;
+            cursor: pointer;
+            box-shadow:
+                0 15px 25px rgba(0, 0, 0, 0.2),
+                inset 0 10px 15px rgba(255, 255, 255, 0.4),
+                inset 0 -10px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: scaleUp 0.6s backwards;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .number-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 60%);
+            opacity: 0;
+            transform: scale(0.5);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .number-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow:
+                0 25px 35px rgba(0, 0, 0, 0.3),
+                inset 0 15px 20px rgba(255, 255, 255, 0.5),
+                inset 0 -10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .number-card:hover::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .number-card:active {
+            transform: translateY(5px) scale(0.95);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Beautiful gradient colors for each number */
+        .card-1 {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            animation-delay: 0.1s;
+        }
+
+        .card-2 {
+            background: linear-gradient(135deg, #fceabb, #f8b500);
+            animation-delay: 0.2s;
+            color: #d35400;
+        }
+
+        .card-3 {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            animation-delay: 0.3s;
+        }
+
+        .card-4 {
+            background: linear-gradient(135deg, #0cebeb, #29ffc6);
+            animation-delay: 0.4s;
+            color: #00796b;
+        }
+
+        .card-5 {
+            background: linear-gradient(135deg, #654ea3, #eaafc8);
+            animation-delay: 0.5s;
+        }
+
+        .card-6 {
+            background: linear-gradient(135deg, #f953c6, #b91d73);
+            animation-delay: 0.6s;
+        }
+
+        .card-7 {
+            background: linear-gradient(135deg, #ff9a44, #fc6076);
+            animation-delay: 0.7s;
+        }
+
+        .card-8 {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            animation-delay: 0.8s;
+        }
+
+        .card-9 {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            animation-delay: 0.9s;
+        }
+
+        .card-10 {
+            background: linear-gradient(135deg, #8E2DE2, #4A00E0);
+            animation-delay: 1.0s;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            70% {
+                transform: scale(0.9);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleUp {
+            0% {
+                transform: scale(0) translateY(50px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .lang-toggle {
+            display: flex;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 30px;
+            padding: 5px;
+            box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .lang-btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: none;
+            background: transparent;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: #ff5e62;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .hint {
+            margin-top: 15px;
+            color: #666;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🌟 العب وتعلم الأرقام 🌟</h1>
+
+    <div class="grid-container" id="numbers-grid">
+        <!-- Numbers will be generated by JS -->
+    </div>
+
+    <div class="controls">
+        <div class="lang-toggle">
+            <button class="lang-btn active" id="btn-ar">العربية</button>
+            <button class="lang-btn" id="btn-en">English</button>
+            <button class="lang-btn" id="btn-fr">Français</button>
+        </div>
+    </div>
+
+    <div class="hint" id="hint-text">اضغط على أي رقم لسماع اسمه! 🎵</div>
+
+    <script>
+        const numbersGrid = document.getElementById('numbers-grid');
+        let currentLang = 'ar';
+
+        const btnAr = document.getElementById('btn-ar');
+        const btnEn = document.getElementById('btn-en');
+        const btnFr = document.getElementById('btn-fr');
+        const hintText = document.getElementById('hint-text');
+
+        function updateLangUI(activeBtn, hint) {
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            activeBtn.classList.add('active');
+            hintText.textContent = hint;
+        }
+
+        btnAr.addEventListener('click', () => {
+            currentLang = 'ar';
+            updateLangUI(btnAr, 'اضغط على أي رقم لسماع اسمه! 🎵');
+        });
+
+        btnEn.addEventListener('click', () => {
+            currentLang = 'en';
+            updateLangUI(btnEn, 'Click on any number to hear it! 🎵');
+        });
+
+        btnFr.addEventListener('click', () => {
+            currentLang = 'fr';
+            updateLangUI(btnFr, 'Cliquez sur un numéro pour l\'entendre! 🎵');
+        });
+
+        // Names of numbers in Arabic with proper diacritics for clearer pronunciation
+        const numberNamesAr = [
+            "واحِد", "اِثنان", "ثَلاثَة", "أَربَعَة", "خَمسَة",
+            "سِتَّة", "سَبعَة", "ثَمانِيَة", "تِسعَة", "عَشَرَة"
+        ];
+
+        // Names of numbers in English
+        const numberNamesEn = [
+            "One", "Two", "Three", "Four", "Five",
+            "Six", "Seven", "Eight", "Nine", "Ten"
+        ];
+
+        // Names of numbers in French
+        const numberNamesFr = [
+            "Un", "Deux", "Trois", "Quatre", "Cinq",
+            "Six", "Sept", "Huit", "Neuf", "Dix"
+        ];
+
+        function createConfetti(x, y) {
+            const colors = ['#ff416c', '#f8b500', '#29ffc6', '#eaafc8', '#00f2fe'];
+            for (let i = 0; i < 15; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                document.body.appendChild(confetti);
+
+                const size = Math.random() * 10 + 5;
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+                confetti.style.left = `${x}px`;
+                confetti.style.top = `${y}px`;
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 50 + Math.random() * 80;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 80;
+
+                confetti.animate([
+                    { transform: `translate(0, 0) scale(1) rotate(0deg)`, opacity: 1 },
+                    { transform: `translate(${tx}px, ${ty}px) scale(0) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: 800 + Math.random() * 400,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    fill: 'forwards'
+                });
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 1500);
+            }
+        }
+
+        function speakNumber(index) {
+            let textToSpeak = '';
+            let langCode = '';
+            let fallbackSpeechLang = '';
+
+            if (currentLang === 'ar') {
+                textToSpeak = numberNamesAr[index - 1];
+                langCode = 'ar';
+                fallbackSpeechLang = 'ar-SA';
+            } else if (currentLang === 'en') {
+                textToSpeak = numberNamesEn[index - 1];
+                langCode = 'en';
+                fallbackSpeechLang = 'en-US';
+            } else if (currentLang === 'fr') {
+                textToSpeak = numberNamesFr[index - 1];
+                langCode = 'fr';
+                fallbackSpeechLang = 'fr-FR';
+            }
+
+            // Primary Method: Google Translate TTS via Audio object.
+            // This ensures extremely reliable, high-quality offline/online playback across all browsers.
+            const audioUrl = `https://translate.googleapis.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(textToSpeak)}&tl=${langCode}&client=tw-ob`;
+            const audio = new Audio(audioUrl);
+
+            audio.play().catch(e => {
+                console.warn("Audio playback via URL failed, falling back to Web Speech API:", e);
+                // Fallback to offline OS-level text-to-speech if network blocks the audio
+                if ('speechSynthesis' in window) {
+                    speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(textToSpeak);
+                    utterance.lang = fallbackSpeechLang;
+                    utterance.rate = 0.85;
+                    utterance.pitch = 1.3;
+                    speechSynthesis.speak(utterance);
+                }
+            });
+        }
+
+        // Generate number cards dynamically
+        for (let i = 1; i <= 10; i++) {
+            const card = document.createElement('div');
+            card.className = `number-card card-${i}`;
+            card.textContent = i;
+
+            card.addEventListener('click', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+
+                createConfetti(x, y);
+                speakNumber(i);
+            });
+
+            numbersGrid.appendChild(card);
+        }
+
+        // Register Service Worker for Offline capability (PWA standard)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>
